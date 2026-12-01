@@ -353,7 +353,6 @@
 
   /* ---- Trajets à partager ---- */
   .share{width:100%;margin-bottom:28px;}
-  .share[hidden]{display:none;}
   .share-toggle{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-end;min-height:168px;padding:0;overflow:hidden;font-family:inherit;text-align:left;color:var(--dark);background:var(--gold) url('compartir-bg.jpg?v=2') center top/cover no-repeat;border:3px solid var(--gold);border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .share-toggle::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom, rgba(245,197,24,0) 52%, rgba(245,197,24,.8) 74%, rgba(245,197,24,.98) 100%);}
   .share-toggle:hover{filter:brightness(1.05);}
@@ -369,6 +368,7 @@
   .sh-rider:first-child{margin-left:0;}
   .share-sub{font-size:13.5px;line-height:1.45;color:#cdd3de;margin:0 0 14px;text-align:center;}
   .share-empty{font-size:14px;color:#cdd3de;text-align:center;padding:16px;border:1px dashed rgba(245,197,24,.4);border-radius:16px;}
+  .share-empty p{margin:0 0 4px;line-height:1.45;}
   .sh-card{background:var(--cream);color:var(--dark);border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.35);border-left:6px solid var(--gold);}
   .sh-route{font-family:'Archivo Black',sans-serif;font-size:17px;line-height:1.25;margin:0 0 8px;}
   .sh-route .to{display:block;color:var(--red-dark);}
@@ -469,6 +469,19 @@
   <p class="desc">Covoiturage étudiant simplifié et automatisé. Partage tes trajets, réduis tes coûts et voyage ensemble.</p>
   <p class="tag">Voyage ! Partage ! Économise !</p>
   <p class="sub">Communauté étudiante à Villanueva de la Cañada · Joyeuses fêtes 🎁 · Covoiturage étudiant</p>
+
+  <section class="share" id="share">
+    <button type="button" class="share-toggle" id="shareToggle" aria-expanded="false" aria-controls="shareBody">
+      <span class="row">
+        <span><strong>🤝 Tu veux partager ?</strong><small id="shareCount">Trajets à partager</small></span>
+        <span class="chev" aria-hidden="true">▼</span>
+      </span>
+    </button>
+    <div class="share-body" id="shareBody">
+      <p class="share-sub">Des trajets déjà prévus avec des places libres. Rejoins-en un et partage les frais.</p>
+      <div id="shareList"></div>
+    </div>
+  </section>
 
   <div class="cta">
     <button type="button" class="btn online" id="wzOpen" aria-expanded="false" aria-controls="wizard">
@@ -641,18 +654,6 @@
     <p class="wa-tip">💡 Conseil : envoie un seul message avec ton point de départ, ta destination et la date. C'est plus rapide !</p>
   </div>
 
-  <section class="share" id="share" hidden>
-    <button type="button" class="share-toggle" id="shareToggle" aria-expanded="false" aria-controls="shareBody">
-      <span class="row">
-        <span><strong>🤝 Tu veux partager ?</strong><small id="shareCount"></small></span>
-        <span class="chev" aria-hidden="true">▼</span>
-      </span>
-    </button>
-    <div class="share-body" id="shareBody">
-      <p class="share-sub">Des trajets déjà prévus avec des places libres. Rejoins-en un et partage les frais.</p>
-      <div id="shareList"></div>
-    </div>
-  </section>
 
   <details class="all-rates">
   <summary>📋 Voir tous les tarifs</summary>
@@ -1075,18 +1076,29 @@ window.pouletPhoneError = function(country){
     return box;
   }
 
-  // Si le serveur ne répond pas, la section reste simplement cachée.
+  // La section se voit toujours : sans trajets (ou si le serveur ne répond
+  // pas), elle invite à écrire sur WhatsApp au lieu de disparaître.
+  function vide(){
+    list.textContent = '';
+    var sub = section.querySelector('.share-sub'); if (sub) sub.hidden = true;
+    var box = el('div', 'share-empty');
+    box.appendChild(el('p', null, 'Aucun trajet à partager pour l\'instant. Dis-nous quand tu pars et on te trouve des compagnons de route !'));
+    var wa = el('a', 'rt-go', '💬 Dis-nous quand tu pars');
+    wa.href = 'https://wa.me/34643637870?text=' + encodeURIComponent('Bonjour ! Je voudrais partager un trajet. Je pars le ');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    box.appendChild(wa);
+    list.appendChild(box);
+    document.getElementById('shareCount').textContent = 'Aucun trajet pour le moment';
+  }
   fetch(API, { credentials: 'omit' })
     .then(function(res){ return res.ok ? res.json() : null; })
     .then(function(data){
-      if (!data || !data.ok) return;
-      if (!data.trips.length) list.appendChild(el('p', 'share-empty', 'Aucun trajet à partager pour le moment. Reviens bientôt !'));
+      if (!data || !data.ok || !data.trips.length){ vide(); return; }
       data.trips.forEach(function(t){ list.appendChild(card(t)); });
       var n = data.trips.length;
-      document.getElementById('shareCount').textContent = n ? n + (n > 1 ? ' trajets disponibles' : ' trajet disponible') : 'Aucun trajet pour le moment';
-      section.hidden = false;
+      document.getElementById('shareCount').textContent = n + (n > 1 ? ' trajets disponibles' : ' trajet disponible');
     })
-    .catch(function(){});
+    .catch(vide);
 })();
 </script>
 
