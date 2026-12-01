@@ -35,7 +35,7 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:28px 18px 24px;
+    padding:76px 18px 24px;
   }
 
   /* ---- Nieve ---- */
@@ -72,12 +72,61 @@
     align-items:center;
   }
 
+  /* ---- Guirlande lumineuse (comme sur Instagram) ---- */
   .garland{
-    font-size:20px;
-    letter-spacing:6px;
-    margin-bottom:10px;
-    opacity:.9;
+    position:absolute;top:0;left:0;right:0;height:64px;
+    z-index:1;pointer-events:none;overflow:hidden;
   }
+  .garland svg{display:block;width:100%;height:64px;}
+  .bulb{animation:twinkle 2.6s ease-in-out infinite;}
+  .bulb-glow{animation:twinkle 2.6s ease-in-out infinite;opacity:.25;}
+  @keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.45;}}
+  @media (prefers-reduced-motion:reduce){.bulb,.bulb-glow{animation:none;}}
+
+  /* ---- La route Poulet (calculateur) ---- */
+  .route{width:100%;margin:0 0 4px;background:linear-gradient(180deg,#123366 0%,#0c2450 100%);
+    border:2px solid rgba(245,197,24,.55);border-radius:20px;padding:20px 16px 18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);}
+  .route h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:21px;margin:0 0 2px;text-align:center;}
+  .route h2 span{color:var(--gold);}
+  .route .lead{font-size:13.5px;color:#cdd3de;text-align:center;margin:0 0 14px;}
+  .rt-road{position:relative;height:118px;margin:0 -4px 10px;}
+  .rt-road svg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:44px;}
+  .rt-stop{position:absolute;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+    background:none;border:none;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;}
+  .rt-stop .chip{white-space:nowrap;background:var(--cream);color:var(--navy);font-weight:800;font-size:12.5px;
+    padding:6px 9px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .2s, background .2s, color .2s;}
+  .rt-stop .dot{width:18px;height:18px;border-radius:50%;background:var(--red);border:4px solid #fff;transition:transform .2s;}
+  .rt-stop[aria-pressed=true] .chip{background:var(--gold);transform:translateY(-4px) scale(1.06);}
+  .rt-stop[aria-pressed=true] .dot{transform:scale(1.25);box-shadow:0 0 0 6px rgba(245,197,24,.35);}
+  .rt-stop:focus-visible .chip{outline:3px solid var(--gold);outline-offset:2px;}
+  .rt-car{position:absolute;bottom:13px;left:calc(13% - 24px);font-size:26px;transform:translateX(-50%) scaleX(-1);
+    transition:left .7s cubic-bezier(.5,0,.3,1);pointer-events:none;}
+  @media (prefers-reduced-motion:reduce){.rt-car{transition:none;}}
+  .rt-row{display:flex;gap:8px;margin-bottom:10px;}
+  .rt-row button{flex:1;min-height:46px;font-family:inherit;font-weight:800;font-size:14px;border:2px solid rgba(244,240,230,.25);
+    border-radius:14px;background:rgba(244,240,230,.06);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .rt-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+  .rt-label{display:block;font-size:12.5px;font-weight:800;color:#cdd3de;margin:4px 2px 6px;}
+  .rt-when{display:flex;gap:8px;margin-bottom:12px;}
+  .rt-when input{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:700;min-height:46px;padding:8px 10px;
+    border:2px solid rgba(244,240,230,.25);border-radius:14px;background:rgba(244,240,230,.95);color:var(--dark);}
+  .rt-result{background:var(--cream);color:var(--dark);border-radius:16px;padding:14px 16px;text-align:center;}
+  .rt-price{font-family:'Archivo Black',sans-serif;font-size:40px;line-height:1.05;color:var(--red-dark);}
+  .rt-per{font-size:14px;font-weight:800;color:#4a4638;margin-top:2px;}
+  .rt-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;}
+  .rt-badges span{font-size:12px;font-weight:800;background:#efe7d1;border-radius:999px;padding:4px 10px;}
+  .rt-note{font-size:12px;color:#6b6558;margin:8px 0 0;line-height:1.4;}
+  .rt-go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:54px;border-radius:14px;
+    background:#1fa855;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.25);}
+  .rt-go:active{transform:scale(.98);}
+
+  /* ---- Tous les tarifs (repliés) ---- */
+  .all-rates{width:100%;margin:12px 0 8px;}
+  .all-rates > summary{list-style:none;cursor:pointer;text-align:center;font-weight:800;font-size:14px;color:var(--gold);
+    padding:12px;border:1px dashed rgba(245,197,24,.45);border-radius:14px;margin-bottom:14px;}
+  .all-rates > summary::-webkit-details-marker{display:none;}
+  .all-rates[open] > summary{margin-bottom:16px;}
 
   .logo{
     width:150px;
@@ -410,9 +459,9 @@
 
 <div class="snow" id="snow"></div>
 
-<div class="wrap">
+<div class="garland" id="garland" aria-hidden="true"></div>
 
-  <div class="garland">🎄 ❄️ 🎅 ❄️ 🎄</div>
+<div class="wrap">
 
   <img class="logo" src="logo-navidad.jpg" alt="Poulet - Joyeuses fêtes">
 
@@ -547,6 +596,41 @@
       </div>
     </form>
 
+    <section class="route" id="route" aria-labelledby="rtTitle">
+      <h2 id="rtTitle">🛣️ La route <span>Poulet</span></h2>
+      <p class="lead">Choisis ta destination, on te dit le prix tout de suite.</p>
+      <div class="rt-road" id="rtRoad">
+        <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#06122b" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#F5C518" stroke-width="3" stroke-dasharray="14 9"/>
+        </svg>
+        <span class="rt-car" id="rtCar" aria-hidden="true">🚗</span>
+      </div>
+      <div class="rt-row" id="rtDir" role="group" aria-label="Sens du trajet">
+        <button type="button" data-v="aller" aria-pressed="true">🏠 → Je pars</button>
+        <button type="button" data-v="retour" aria-pressed="false">→ 🏠 Je rentre</button>
+      </div>
+      <span class="rt-label">Combien de Poulets ?</span>
+      <div class="rt-row" id="rtPax" role="group" aria-label="Nombre de personnes">
+        <button type="button" data-v="1" aria-pressed="true">1</button>
+        <button type="button" data-v="2" aria-pressed="false">2</button>
+        <button type="button" data-v="3" aria-pressed="false">3</button>
+        <button type="button" data-v="4" aria-pressed="false">4</button>
+      </div>
+      <span class="rt-label" id="rtWhenLabel">Quand passe-t-on te chercher ? <small>(facultatif)</small></span>
+      <div class="rt-when">
+        <input type="date" id="rtDate" aria-label="Jour">
+        <input type="time" id="rtTime" aria-label="Heure">
+      </div>
+      <div class="rt-result" aria-live="polite">
+        <div class="rt-price" id="rtPrice">34 €</div>
+        <div class="rt-per" id="rtPer"></div>
+        <div class="rt-badges" id="rtBadges"></div>
+        <p class="rt-note" id="rtNote"></p>
+        <a class="rt-go" id="rtGo" href="https://wa.me/34643637870" target="_blank" rel="noopener">💬 Réserver ce trajet sur WhatsApp</a>
+      </div>
+    </section>
+
     <a class="btn primary" href="https://wa.me/34643637870" target="_blank" rel="noopener" aria-label="Réserver sur WhatsApp">
       <span class="row">
         <span class="icon">💬</span>
@@ -570,6 +654,8 @@
     </div>
   </section>
 
+  <details class="all-rates">
+  <summary>📋 Voir tous les tarifs</summary>
   <div class="card">
     <h2>✈️ Aéroport &amp; 🚆 Gare</h2>
     <div class="rate"><span class="what">1 Poulet</span><span class="price">34 €</span></div>
@@ -597,6 +683,7 @@
     <div class="rate"><span class="what">4 Poulets</span><span class="price">15 € / Poulet</span></div>
     <p class="note">Prix par personne quand Poulet te propose de partager le trajet avec d'autres voyageurs.</p>
   </div>
+  </details>
 
 </div>
 
@@ -1000,6 +1087,128 @@ window.pouletPhoneError = function(country){
       section.hidden = false;
     })
     .catch(function(){});
+})();
+</script>
+
+<script>
+// ---- Guirlande lumineuse ----
+(function(){
+  var box = document.getElementById('garland');
+  if (!box) return;
+  var COLORS = ['#ff5a5a', '#3ddc84', '#ffd84d', '#fff6d8', '#5ab0ff'];
+  function draw(){
+    var w = box.clientWidth || window.innerWidth, seg = w < 480 ? 120 : 160, n = Math.ceil(w / seg), y0 = 10, sag = 22;
+    var path = 'M -10 ' + y0, bulbs = '', k = 0;
+    for (var i = 0; i < n; i++){
+      var x0 = i * seg, x1 = x0 + seg, cx = x0 + seg / 2;
+      path += ' Q ' + cx + ' ' + (y0 + 2 * sag) + ' ' + x1 + ' ' + y0;
+      for (var j = 1; j < 4; j++){
+        var t = j / 4, x = (1-t)*(1-t)*x0 + 2*(1-t)*t*cx + t*t*x1, y = (1-t)*(1-t)*y0 + 2*(1-t)*t*(y0+2*sag) + t*t*y0;
+        var c = COLORS[k % COLORS.length], d = (k * 0.37 % 2.6).toFixed(2); k++;
+        bulbs += '<circle class="bulb-glow" style="animation-delay:-' + d + 's" cx="' + x.toFixed(1) + '" cy="' + (y + 11).toFixed(1) + '" r="11" fill="' + c + '"/>'
+               + '<rect x="' + (x - 3).toFixed(1) + '" y="' + (y - 1).toFixed(1) + '" width="6" height="6" rx="1.5" fill="#2b2f3a"/>'
+               + '<ellipse class="bulb" style="animation-delay:-' + d + 's" cx="' + x.toFixed(1) + '" cy="' + (y + 11).toFixed(1) + '" rx="4.5" ry="7" fill="' + c + '"/>';
+      }
+    }
+    box.innerHTML = '<svg viewBox="0 0 ' + w + ' 64" width="' + w + '" height="64"><path d="' + path + '" fill="none" stroke="#1c2230" stroke-width="2"/>' + bulbs + '</svg>';
+  }
+  draw();
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(draw, 150); });
+})();
+
+// ---- La route Poulet : calculateur de prix ----
+// Mêmes tarifs que le bot (app/core/precios.py et tarifas.py) : les changer aux deux endroits.
+(function(){
+  var road = document.getElementById('rtRoad');
+  if (!road) return;
+  var WA = 'https://wa.me/34643637870';
+  var STOPS = [
+    { id: 'barajas',   chip: '✈️ Barajas',   tipo: 'aeropuerto', x: 13, up: false, dest: "l'aéroport de Barajas" },
+    { id: 'atocha',    chip: '🚆 Atocha',    tipo: 'tren',       x: 38, up: true,  dest: "la gare d'Atocha" },
+    { id: 'chamartin', chip: '🚆 Chamartín', tipo: 'tren',       x: 63, up: false, dest: 'la gare de Chamartín' },
+    { id: 'madrid',    chip: '🏙️ Madrid',    tipo: 'madrid',     x: 87, up: true,  dest: 'Madrid' }
+  ];
+  var state = { stop: STOPS[0], dir: 'aller', pax: 1 };
+  var car = document.getElementById('rtCar');
+
+  STOPS.forEach(function(st){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'rt-stop'; b.style.left = st.x + '%';
+    b.setAttribute('aria-pressed', st === state.stop ? 'true' : 'false');
+    b.setAttribute('aria-label', 'Destination : ' + st.chip.replace(/^\S+\s/, ''));
+    b.innerHTML = '<span class="chip"' + (st.up ? ' style="margin-bottom:30px"' : '') + '>' + st.chip + '</span><span class="dot"></span>';
+    b.addEventListener('click', function(){
+      state.stop = st;
+      road.querySelectorAll('.rt-stop').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      update();
+    });
+    road.appendChild(b);
+  });
+
+  function group(id, key, cast){
+    var g = document.getElementById(id);
+    g.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      state[key] = cast ? cast(b.dataset.v) : b.dataset.v;
+      g.querySelectorAll('button').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      update();
+    });
+  }
+  group('rtDir', 'dir');
+  group('rtPax', 'pax', Number);
+  document.getElementById('rtDate').addEventListener('input', update);
+  document.getElementById('rtTime').addEventListener('input', update);
+
+  function eur(v){ return (Math.round(v * 100) / 100).toString().replace('.', ',') + ' €'; }
+
+  function prix(tipo, pax, d, t){
+    // d = Date (jour, peut manquer) ; t = minutes depuis minuit (peut manquer)
+    var badges = [], total;
+    if (tipo === 'madrid'){
+      total = pax < 4 ? 35 : 45;
+      if (t !== null && t < 6 * 60){ total += 5; badges.push('🌙 Après minuit +5 €'); }
+      return { total: total, badges: badges };
+    }
+    total = { 1: 34, 2: 42, 3: 55, 4: 55 }[pax];
+    if (pax === 1 && d && t !== null && d.getDay() >= 1 && d.getDay() <= 5 && t >= 8 * 60 && t < 11 * 60){
+      total = 35; badges.push('⏰ Heure de pointe');
+    }
+    if (t !== null && (t >= 22 * 60 + 59 || t <= 6 * 60)){
+      var avant = total; total = Math.min(total + 2, 55);
+      if (total > avant) badges.push('🌙 Nuit +2 €');
+    }
+    return { total: total, badges: badges };
+  }
+
+  function update(){
+    var st = state.stop, pax = state.pax;
+    car.style.left = 'calc(' + st.x + '% - 24px)';
+    var dv = document.getElementById('rtDate').value, tv = document.getElementById('rtTime').value;
+    var d = null, t = null;
+    if (dv){ var p = dv.split('-'); d = new Date(+p[0], +p[1] - 1, +p[2]); }
+    if (tv){ var q = tv.split(':'); t = +q[0] * 60 + +q[1]; }
+    var r = prix(st.tipo, pax, d, t);
+    document.getElementById('rtPrice').textContent = eur(r.total);
+    document.getElementById('rtPer').textContent = st.tipo === 'madrid'
+      ? 'Prix total pour le groupe' + (pax > 1 ? ' · soit ' + eur(r.total / pax) + ' par Poulet' : '')
+      : (pax > 1 ? 'soit ' + eur(r.total / pax) + ' par Poulet' : 'Prix fixe, sans surprise');
+    document.getElementById('rtBadges').innerHTML = r.badges.map(function(b){ return '<span>' + b + '</span>'; }).join('');
+    document.getElementById('rtNote').textContent = tv ? '' : (st.tipo === 'madrid'
+      ? 'Après minuit : +5 €.'
+      : 'La nuit (22h59-6h) : +2 €. Seul en heure de pointe (lun-ven 8h-11h) : 35 €.');
+    document.getElementById('rtWhenLabel').firstChild.textContent = state.dir === 'aller'
+      ? 'Quand passe-t-on te chercher ? ' : 'Quand vient-on te chercher à l’arrivée ? ';
+
+    var quand = '';
+    if (d) quand += ' le ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
+    if (tv){ var h = +tv.split(':')[0], m = tv.split(':')[1]; quand += ' à ' + h + 'h' + (m === '00' ? '' : m); }
+    var qui = pax === 1 ? 'pour 1 personne' : 'pour ' + pax + ' personnes';
+    var msg = state.dir === 'aller'
+      ? 'Bonjour ! Je voudrais un trajet de Villanueva de la Cañada à ' + st.dest + quand + ', ' + qui + '.'
+      : 'Bonjour ! Je voudrais qu’on vienne me chercher à ' + st.dest + quand + ' pour rentrer à Villanueva de la Cañada, ' + qui + '.';
+    document.getElementById('rtGo').href = WA + '?text=' + encodeURIComponent(msg);
+  }
+  update();
 })();
 </script>
 
