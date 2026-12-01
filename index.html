@@ -84,7 +84,7 @@
   @media (prefers-reduced-motion:reduce){.bulb,.bulb-glow{animation:none;}}
 
   /* ---- La route Poulet (calculateur) ---- */
-  .route{width:100%;margin:0 0 4px;background:linear-gradient(180deg,#123366 0%,#0c2450 100%);
+  .route{width:100%;margin:0 0 24px;background:linear-gradient(180deg,#123366 0%,#0c2450 100%);
     border:2px solid rgba(245,197,24,.55);border-radius:20px;padding:20px 16px 18px;
     box-shadow:0 8px 20px rgba(0,0,0,.35);}
   .route h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:21px;margin:0 0 2px;text-align:center;}
@@ -470,6 +470,41 @@
   <p class="tag">Voyage ! Partage ! Économise !</p>
   <p class="sub">Communauté étudiante à Villanueva de la Cañada · Joyeuses fêtes 🎁 · Covoiturage étudiant</p>
 
+  <section class="route" id="route" aria-labelledby="rtTitle">
+    <h2 id="rtTitle">🛣️ La route <span>Poulet</span></h2>
+    <p class="lead">Choisis ta destination, on te dit le prix tout de suite.</p>
+    <div class="rt-road" id="rtRoad">
+      <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#06122b" stroke-width="22" stroke-linecap="round"/>
+        <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#F5C518" stroke-width="3" stroke-dasharray="14 9"/>
+      </svg>
+      <span class="rt-car" id="rtCar" aria-hidden="true">🚗</span>
+    </div>
+    <div class="rt-row" id="rtDir" role="group" aria-label="Sens du trajet">
+      <button type="button" data-v="aller" aria-pressed="true">🏠 → Je pars</button>
+      <button type="button" data-v="retour" aria-pressed="false">→ 🏠 Je rentre</button>
+    </div>
+    <span class="rt-label">Combien de Poulets ?</span>
+    <div class="rt-row" id="rtPax" role="group" aria-label="Nombre de personnes">
+      <button type="button" data-v="1" aria-pressed="true">1</button>
+      <button type="button" data-v="2" aria-pressed="false">2</button>
+      <button type="button" data-v="3" aria-pressed="false">3</button>
+      <button type="button" data-v="4" aria-pressed="false">4</button>
+    </div>
+    <span class="rt-label" id="rtWhenLabel">Quand passe-t-on te chercher ? <small>(facultatif)</small></span>
+    <div class="rt-when">
+      <input type="date" id="rtDate" aria-label="Jour">
+      <input type="time" id="rtTime" aria-label="Heure">
+    </div>
+    <div class="rt-result" aria-live="polite">
+      <div class="rt-price" id="rtPrice">34 €</div>
+      <div class="rt-per" id="rtPer"></div>
+      <div class="rt-badges" id="rtBadges"></div>
+      <p class="rt-note" id="rtNote"></p>
+      <a class="rt-go" id="rtGo" href="https://wa.me/34643637870" target="_blank" rel="noopener">💬 Réserver ce trajet sur WhatsApp</a>
+    </div>
+  </section>
+
   <section class="share" id="share">
     <button type="button" class="share-toggle" id="shareToggle" aria-expanded="false" aria-controls="shareBody">
       <span class="row">
@@ -609,40 +644,6 @@
       </div>
     </form>
 
-    <section class="route" id="route" aria-labelledby="rtTitle">
-      <h2 id="rtTitle">🛣️ La route <span>Poulet</span></h2>
-      <p class="lead">Choisis ta destination, on te dit le prix tout de suite.</p>
-      <div class="rt-road" id="rtRoad">
-        <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#06122b" stroke-width="22" stroke-linecap="round"/>
-          <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#F5C518" stroke-width="3" stroke-dasharray="14 9"/>
-        </svg>
-        <span class="rt-car" id="rtCar" aria-hidden="true">🚗</span>
-      </div>
-      <div class="rt-row" id="rtDir" role="group" aria-label="Sens du trajet">
-        <button type="button" data-v="aller" aria-pressed="true">🏠 → Je pars</button>
-        <button type="button" data-v="retour" aria-pressed="false">→ 🏠 Je rentre</button>
-      </div>
-      <span class="rt-label">Combien de Poulets ?</span>
-      <div class="rt-row" id="rtPax" role="group" aria-label="Nombre de personnes">
-        <button type="button" data-v="1" aria-pressed="true">1</button>
-        <button type="button" data-v="2" aria-pressed="false">2</button>
-        <button type="button" data-v="3" aria-pressed="false">3</button>
-        <button type="button" data-v="4" aria-pressed="false">4</button>
-      </div>
-      <span class="rt-label" id="rtWhenLabel">Quand passe-t-on te chercher ? <small>(facultatif)</small></span>
-      <div class="rt-when">
-        <input type="date" id="rtDate" aria-label="Jour">
-        <input type="time" id="rtTime" aria-label="Heure">
-      </div>
-      <div class="rt-result" aria-live="polite">
-        <div class="rt-price" id="rtPrice">34 €</div>
-        <div class="rt-per" id="rtPer"></div>
-        <div class="rt-badges" id="rtBadges"></div>
-        <p class="rt-note" id="rtNote"></p>
-        <a class="rt-go" id="rtGo" href="https://wa.me/34643637870" target="_blank" rel="noopener">💬 Réserver ce trajet sur WhatsApp</a>
-      </div>
-    </section>
 
     <a class="btn primary" href="https://wa.me/34643637870" target="_blank" rel="noopener" aria-label="Réserver sur WhatsApp">
       <span class="row">
