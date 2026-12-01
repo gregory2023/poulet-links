@@ -84,12 +84,14 @@
   @media (prefers-reduced-motion:reduce){.bulb,.bulb-glow{animation:none;}}
 
   /* ---- La route Poulet (calculateur) ---- */
-  .route{width:100%;margin:0 0 24px;background:linear-gradient(160deg,#23875a 0%,#176b45 55%,#0f5235 100%);
-    border:3px solid var(--gold);border-radius:20px;padding:20px 16px 18px;
+  .route{position:relative;overflow:hidden;width:100%;margin:0 0 24px;background:linear-gradient(180deg,#24407c 0%,#1b3164 55%,#152752 100%);
+    border:2px solid rgba(245,197,24,.75);border-radius:20px;padding:20px 16px 18px;
     box-shadow:0 8px 20px rgba(0,0,0,.35);}
+  .route > *:not(.rt-sky){position:relative;z-index:1;}
+  .rt-sky{position:absolute;left:0;right:0;top:34px;width:100%;height:150px;z-index:0;pointer-events:none;}
   .route h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:21px;margin:0 0 2px;text-align:center;}
   .route h2 span{color:var(--gold);}
-  .route .lead{font-size:13.5px;color:#e3f2e9;text-align:center;margin:0 0 14px;}
+  .route .lead{font-size:13.5px;color:#d6dcea;text-align:center;margin:0 0 14px;}
   .rt-road{position:relative;height:118px;margin:0 -4px 10px;}
   .rt-road svg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:44px;}
   .rt-stop{position:absolute;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -107,7 +109,7 @@
   .rt-row button{flex:1;min-height:46px;font-family:inherit;font-weight:800;font-size:14px;border:2px solid rgba(244,240,230,.4);
     border-radius:14px;background:rgba(0,0,0,.12);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .rt-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);}
-  .rt-label{display:block;font-size:12.5px;font-weight:800;color:#e3f2e9;margin:4px 2px 6px;}
+  .rt-label{display:block;font-size:12.5px;font-weight:800;color:#d6dcea;margin:4px 2px 6px;}
   .rt-when{display:flex;gap:8px;margin-bottom:12px;}
   .rt-when input{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:700;min-height:46px;padding:8px 10px;
     border:2px solid rgba(244,240,230,.25);border-radius:14px;background:rgba(244,240,230,.95);color:var(--dark);}
@@ -120,6 +122,14 @@
   .rt-go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:54px;border-radius:14px;
     background:#1fa855;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.25);}
   .rt-go:active{transform:scale(.98);}
+
+  /* ---- Format visible dans les champs date/heure vides (iOS les laisse blancs) ---- */
+  .dt-wrap{position:relative;display:block;flex:1;min-width:0;}
+  .dt-wrap input{width:100%;}
+  .dt-ph{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;
+    color:#8a8473;font-weight:700;font-size:15px;white-space:nowrap;display:none;}
+  .dt-wrap.vide .dt-ph{display:block;}
+  .dt-wrap.vide input, .dt-wrap.vide input::-webkit-datetime-edit{color:transparent;}
 
   /* ---- Tous les tarifs (repliés) ---- */
   .all-rates{width:100%;margin:12px 0 8px;}
@@ -471,6 +481,7 @@
   <p class="sub">Communauté étudiante à Villanueva de la Cañada · Joyeuses fêtes 🎁 · Covoiturage étudiant</p>
 
   <section class="route" id="route" aria-labelledby="rtTitle">
+    <svg class="rt-sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#ffffff" opacity=".13"><rect x="0" y="119" width="24" height="31"/><rect x="27" y="124" width="15" height="26"/><rect x="46" y="105" width="17" height="45"/><rect x="67" y="96" width="15" height="54"/><rect x="83" y="123" width="15" height="27"/><rect x="101" y="124" width="27" height="26"/><rect x="129" y="101" width="16" height="49"/><rect x="145" y="114" width="17" height="36"/><rect x="166" y="103" width="15" height="47"/><rect x="181" y="126" width="21" height="24"/><rect x="206" y="110" width="18" height="40"/><rect x="227" y="121" width="18" height="29"/><rect x="249" y="117" width="23" height="33"/><rect x="272" y="105" width="20" height="45"/><rect x="292" y="125" width="16" height="25"/><rect x="312" y="97" width="20" height="53"/><rect x="336" y="108" width="27" height="42"/><rect x="366" y="105" width="28" height="45"/><rect x="396" y="117" width="21" height="33"/><rect x="70" y="92" width="34" height="58"/><path d="M68 92 Q87 64 106 92Z"/><rect x="85" y="58" width="4" height="10"/><rect x="128" y="62" width="20" height="88"/><rect x="152" y="80" width="22" height="70"/><rect x="292" y="22" width="13" height="128"/><rect x="311" y="30" width="13" height="120"/><path d="M330 150V38l6-6 6 6v112Z"/><rect x="349" y="28" width="13" height="122"/></g><g fill="#F5C518" opacity=".55"><rect x="64" y="143" width="2.5" height="3"/><rect x="232" y="137" width="2.5" height="3"/><rect x="382" y="113" width="2.5" height="3"/><rect x="346" y="106" width="2.5" height="3"/><rect x="58" y="85" width="2.5" height="3"/><rect x="394" y="123" width="2.5" height="3"/><rect x="130" y="113" width="2.5" height="3"/><rect x="118" y="132" width="2.5" height="3"/><rect x="322" y="75" width="2.5" height="3"/><rect x="58" y="141" width="2.5" height="3"/><rect x="244" y="113" width="2.5" height="3"/><rect x="268" y="146" width="2.5" height="3"/><rect x="382" y="144" width="2.5" height="3"/><rect x="352" y="78" width="2.5" height="3"/><rect x="70" y="104" width="2.5" height="3"/><rect x="364" y="78" width="2.5" height="3"/><rect x="46" y="109" width="2.5" height="3"/><rect x="346" y="106" width="2.5" height="3"/><rect x="298" y="114" width="2.5" height="3"/><rect x="16" y="129" width="2.5" height="3"/><rect x="274" y="91" width="2.5" height="3"/><rect x="88" y="133" width="2.5" height="3"/><rect x="46" y="97" width="2.5" height="3"/><rect x="220" y="86" width="2.5" height="3"/><rect x="190" y="120" width="2.5" height="3"/><rect x="304" y="133" width="2.5" height="3"/><rect x="64" y="91" width="2.5" height="3"/><rect x="346" y="121" width="2.5" height="3"/><rect x="214" y="87" width="2.5" height="3"/><rect x="334" y="140" width="2.5" height="3"/><rect x="214" y="123" width="2.5" height="3"/><rect x="274" y="118" width="2.5" height="3"/><rect x="178" y="89" width="2.5" height="3"/><rect x="64" y="92" width="2.5" height="3"/><rect x="118" y="99" width="2.5" height="3"/><rect x="178" y="71" width="2.5" height="3"/><rect x="376" y="145" width="2.5" height="3"/><rect x="142" y="103" width="2.5" height="3"/><rect x="220" y="70" width="2.5" height="3"/><rect x="112" y="123" width="2.5" height="3"/><rect x="286" y="142" width="2.5" height="3"/><rect x="244" y="86" width="2.5" height="3"/><rect x="394" y="76" width="2.5" height="3"/><rect x="352" y="141" width="2.5" height="3"/><rect x="304" y="120" width="2.5" height="3"/><rect x="310" y="120" width="2.5" height="3"/><rect x="296" y="89" width="2.5" height="3"/><rect x="301" y="35" width="2.5" height="3"/><rect x="298" y="36" width="2.5" height="3"/><rect x="298" y="84" width="2.5" height="3"/><rect x="297" y="42" width="2.5" height="3"/><rect x="300" y="104" width="2.5" height="3"/><rect x="314" y="49" width="2.5" height="3"/><rect x="314" y="108" width="2.5" height="3"/><rect x="316" y="104" width="2.5" height="3"/><rect x="315" y="82" width="2.5" height="3"/><rect x="314" y="45" width="2.5" height="3"/><rect x="317" y="114" width="2.5" height="3"/><rect x="358" y="53" width="2.5" height="3"/><rect x="356" y="78" width="2.5" height="3"/><rect x="357" y="94" width="2.5" height="3"/><rect x="353" y="48" width="2.5" height="3"/><rect x="359" y="93" width="2.5" height="3"/><rect x="359" y="95" width="2.5" height="3"/><rect x="135" y="78" width="2.5" height="3"/><rect x="133" y="81" width="2.5" height="3"/><rect x="136" y="101" width="2.5" height="3"/><rect x="138" y="88" width="2.5" height="3"/><rect x="131" y="94" width="2.5" height="3"/><rect x="136" y="86" width="2.5" height="3"/></g></svg>
     <h2 id="rtTitle">🛣️ La route <span>Poulet</span></h2>
     <p class="lead">Choisis ta destination, on te dit le prix tout de suite.</p>
     <div class="rt-road" id="rtRoad">
@@ -902,7 +913,7 @@ window.pouletPhoneError = function(country){
 
   // Nouvelle demande : on garde le nom et le numéro, on repart de l'adresse de départ.
   $('wzAgain').addEventListener('click', function(){
-    ['f-origin', 'f-destination', 'f-outbound-date', 'f-outbound-time', 'f-return-date', 'f-return-time', 'f-ret-origin', 'f-ret-destination'].forEach(function(id){ $(id).value = ''; });
+    ['f-origin', 'f-destination', 'f-outbound-date', 'f-outbound-time', 'f-return-date', 'f-return-time', 'f-ret-origin', 'f-ret-destination'].forEach(function(id){ $(id).value = ''; $(id).dispatchEvent(new Event('change')); });
     data.passengers = null; data.luggage = null; data.diff = null; data.share = null;
     Array.prototype.forEach.call(form.querySelectorAll('.wz-choices button'), function(b){ b.classList.remove('sel'); });
     sending = false; nextBtn.disabled = false; nav.style.display = '';
@@ -1214,6 +1225,21 @@ window.pouletPhoneError = function(country){
     document.getElementById('rtGo').href = WA + '?text=' + encodeURIComponent(msg);
   }
   update();
+})();
+</script>
+
+<script>
+// Format affiché dans les champs date/heure vides : sur iPhone ils restent blancs.
+(function(){
+  document.querySelectorAll('input[type=date], input[type=time]').forEach(function(inp){
+    var wrap = document.createElement('span'); wrap.className = 'dt-wrap';
+    var ph = document.createElement('span'); ph.className = 'dt-ph'; ph.setAttribute('aria-hidden', 'true');
+    ph.textContent = inp.type === 'date' ? '📅 jj/mm/aaaa' : '🕐 hh:mm';
+    inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); wrap.appendChild(ph);
+    function maj(){ wrap.classList.toggle('vide', !inp.value && document.activeElement !== inp); }
+    ['input', 'change', 'focus', 'blur'].forEach(function(ev){ inp.addEventListener(ev, function(){ setTimeout(maj, 0); }); });
+    maj();
+  });
 })();
 </script>
 
