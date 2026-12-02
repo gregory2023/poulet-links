@@ -110,8 +110,8 @@
     border-radius:14px;background:rgba(0,0,0,.12);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .rt-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);}
   .rt-label{display:block;font-size:12.5px;font-weight:800;color:#d6dcea;margin:4px 2px 6px;}
-  .rt-when{display:flex;gap:8px;margin-bottom:12px;}
-  .rt-when input{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:700;min-height:46px;padding:8px 10px;
+  .rt-when{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;margin-bottom:12px;}
+  .rt-when input{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:700;min-height:46px;padding:8px 8px 8px 12px;
     border:2px solid rgba(244,240,230,.25);border-radius:14px;background:rgba(244,240,230,.95);color:var(--dark);}
   .rt-result{background:var(--cream);color:var(--dark);border-radius:16px;padding:14px 16px;text-align:center;}
   .rt-price{font-family:'Archivo Black',sans-serif;font-size:40px;line-height:1.05;color:var(--red-dark);}
@@ -124,9 +124,14 @@
   .rt-go:active{transform:scale(.98);}
 
   /* ---- Format visible dans les champs date/heure vides (iOS les laisse blancs) ---- */
-  .dt-wrap{position:relative;display:block;flex:1;min-width:0;}
-  .dt-wrap input{width:100%;}
-  .dt-ph{position:absolute;left:12px;right:36px;top:50%;transform:translateY(-50%);pointer-events:none;
+  .dt-wrap{position:relative;display:block;flex:1;min-width:0;max-width:100%;}
+  /* iOS : sans appearance:none, date/heure gardent une largeur minimale et débordent */
+  .dt-wrap input{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left;}
+  .dt-wrap input::-webkit-date-and-time-value{text-align:left;margin:0;min-width:0;}
+  .dt-wrap input::-webkit-datetime-edit{padding:0;}
+  .dt-wrap input::-webkit-calendar-picker-indicator{display:none;}
+  .dt-wrap input{cursor:pointer;}
+  .dt-ph{position:absolute;left:12px;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;
     color:#8a8473;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;}
   .wizard .dt-ph{left:16px;font-size:17px;}
   .dt-wrap.vide .dt-ph{display:block;}
@@ -313,7 +318,8 @@
   .wizard input:focus{border-color:var(--red);}
   .wz-two{display:flex;gap:10px;}
   .wz-two > div{flex:1;min-width:0;}
-  .wz-two span{display:block;font-size:12px;font-weight:700;color:#6b6558;margin-bottom:4px;}
+  .wz-two > div > span:first-child{display:block;font-size:12px;font-weight:700;color:#6b6558;margin-bottom:4px;}
+  @media (max-width:380px){ .wz-two{flex-direction:column;} }
   .wz-choices{display:flex;gap:10px;}
   .wz-choices button{
     flex:1;
@@ -1238,6 +1244,7 @@ window.pouletPhoneError = function(country){
     ph.textContent = inp.dataset.ph || (inp.type === 'date' ? 'Jour' : 'Heure');
     inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp); wrap.appendChild(ph);
     function maj(){ wrap.classList.toggle('vide', !inp.value && document.activeElement !== inp); }
+    inp.addEventListener('click', function(){ try { if (inp.showPicker) inp.showPicker(); } catch(e){} });
     ['input', 'change', 'focus', 'blur'].forEach(function(ev){ inp.addEventListener(ev, function(){ setTimeout(maj, 0); }); });
     maj();
   });
