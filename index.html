@@ -109,13 +109,15 @@
   .rt-stop:focus-visible .chip{outline:3px solid #fff;outline-offset:2px;}
   .rt-car{position:absolute;left:0;top:0;font-size:24px;line-height:1;pointer-events:none;z-index:3;will-change:transform;}
   .rt-row{display:flex;gap:8px;margin-bottom:10px;}
-  .rt-chicks{display:flex;gap:8px;margin:2px 0 12px;}
-  .rt-chicks button{flex:1;min-height:68px;font-size:42px;line-height:1;padding:0;cursor:pointer;font-family:inherit;
-    background:rgba(255,255,255,.05);border:2px solid rgba(244,240,230,.22);border-radius:16px;
-    filter:grayscale(1);opacity:.4;transition:opacity .2s, filter .2s, transform .2s, background .2s, border-color .2s;-webkit-tap-highlight-color:transparent;}
-  .rt-chicks button.on{filter:none;opacity:1;background:rgba(245,197,24,.16);border-color:var(--gold);}
-  .rt-chicks button[aria-pressed=true]{transform:scale(1.08);}
-  .rt-chicks button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+  .rt-chicks{display:flex;justify-content:space-between;gap:6px;margin:4px 0 14px;}
+  .rt-chicks button{flex:1;display:flex;justify-content:center;padding:0;background:none;border:none;cursor:pointer;
+    filter:grayscale(1);opacity:.45;transition:opacity .2s, filter .2s, transform .2s;-webkit-tap-highlight-color:transparent;}
+  .rt-chicks img{display:block;width:100%;max-width:78px;height:auto;aspect-ratio:1;border-radius:50%;
+    border:3px solid rgba(244,240,230,.3);box-shadow:0 4px 10px rgba(0,0,0,.4);transition:border-color .2s;}
+  .rt-chicks button.on{filter:none;opacity:1;}
+  .rt-chicks button.on img{border-color:var(--gold);}
+  .rt-chicks button[aria-pressed=true]{transform:scale(1.1);}
+  .rt-chicks button:focus-visible img{outline:3px solid #fff;outline-offset:2px;}
   .rt-paxn{display:inline-block;min-width:24px;margin-left:4px;padding:1px 8px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:14px;text-align:center;}
   .rt-row button{flex:1;min-height:46px;font-family:inherit;font-weight:800;font-size:14px;border:2px solid rgba(244,240,230,.4);
     border-radius:14px;background:rgba(0,0,0,.12);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -514,10 +516,10 @@
     </div>
     <span class="rt-label">Combien de Poulets ? <b class="rt-paxn" id="rtPaxN">1</b></span>
     <div class="rt-chicks" id="rtPax" role="group" aria-label="Nombre de personnes">
-      <button type="button" data-v="1" aria-pressed="true" aria-label="1 personne">🐔</button>
-      <button type="button" data-v="2" aria-pressed="false" aria-label="2 personnes">🐔</button>
-      <button type="button" data-v="3" aria-pressed="false" aria-label="3 personnes">🐔</button>
-      <button type="button" data-v="4" aria-pressed="false" aria-label="4 personnes">🐔</button>
+      <button type="button" data-v="1" aria-pressed="true" aria-label="1 personne"><img src="pollo1.jpg" alt="" width="160" height="160"></button>
+      <button type="button" data-v="2" aria-pressed="false" aria-label="2 personnes"><img src="pollo2.jpg" alt="" width="160" height="160"></button>
+      <button type="button" data-v="3" aria-pressed="false" aria-label="3 personnes"><img src="pollo3.jpg" alt="" width="160" height="160"></button>
+      <button type="button" data-v="4" aria-pressed="false" aria-label="4 personnes"><img src="pollo4.jpg" alt="" width="160" height="160"></button>
     </div>
     <span class="rt-label" id="rtWhenLabel">Quand passe-t-on te chercher ? <small>(facultatif)</small></span>
     <div class="rt-when">
