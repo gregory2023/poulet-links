@@ -108,6 +108,15 @@
   .rt-stop[aria-pressed=true] .dot{box-shadow:0 0 0 5px rgba(255,255,255,.35);}
   .rt-stop:focus-visible .chip{outline:3px solid #fff;outline-offset:2px;}
   .rt-car{position:absolute;left:0;top:0;font-size:24px;line-height:1;pointer-events:none;z-index:3;will-change:transform;}
+  .rt-row{display:flex;gap:8px;margin-bottom:10px;}
+  .rt-chicks{display:flex;gap:8px;margin:2px 0 12px;}
+  .rt-chicks button{flex:1;min-height:68px;font-size:42px;line-height:1;padding:0;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.05);border:2px solid rgba(244,240,230,.22);border-radius:16px;
+    filter:grayscale(1);opacity:.4;transition:opacity .2s, filter .2s, transform .2s, background .2s, border-color .2s;-webkit-tap-highlight-color:transparent;}
+  .rt-chicks button.on{filter:none;opacity:1;background:rgba(245,197,24,.16);border-color:var(--gold);}
+  .rt-chicks button[aria-pressed=true]{transform:scale(1.08);}
+  .rt-chicks button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+  .rt-paxn{display:inline-block;min-width:24px;margin-left:4px;padding:1px 8px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:14px;text-align:center;}
   .rt-row button{flex:1;min-height:46px;font-family:inherit;font-weight:800;font-size:14px;border:2px solid rgba(244,240,230,.4);
     border-radius:14px;background:rgba(0,0,0,.12);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .rt-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);}
@@ -503,12 +512,12 @@
       <button type="button" data-v="aller" aria-pressed="true">🏠 → Je pars</button>
       <button type="button" data-v="retour" aria-pressed="false">→ 🏠 Je rentre</button>
     </div>
-    <span class="rt-label">Combien de Poulets ?</span>
-    <div class="rt-row" id="rtPax" role="group" aria-label="Nombre de personnes">
-      <button type="button" data-v="1" aria-pressed="true">1</button>
-      <button type="button" data-v="2" aria-pressed="false">2</button>
-      <button type="button" data-v="3" aria-pressed="false">3</button>
-      <button type="button" data-v="4" aria-pressed="false">4</button>
+    <span class="rt-label">Combien de Poulets ? <b class="rt-paxn" id="rtPaxN">1</b></span>
+    <div class="rt-chicks" id="rtPax" role="group" aria-label="Nombre de personnes">
+      <button type="button" data-v="1" aria-pressed="true" aria-label="1 personne">🐔</button>
+      <button type="button" data-v="2" aria-pressed="false" aria-label="2 personnes">🐔</button>
+      <button type="button" data-v="3" aria-pressed="false" aria-label="3 personnes">🐔</button>
+      <button type="button" data-v="4" aria-pressed="false" aria-label="4 personnes">🐔</button>
     </div>
     <span class="rt-label" id="rtWhenLabel">Quand passe-t-on te chercher ? <small>(facultatif)</small></span>
     <div class="rt-when">
@@ -1150,7 +1159,7 @@ window.pouletPhoneError = function(country){
   var TOWNS = [
     { chip: 'Pardillo',   name: 'Villanueva del Pardillo', x: 20, y: 24 },
     { chip: 'Quijorna',   name: 'Quijorna',                x: 21, y: 78 },
-    { chip: 'Villanueva', name: 'Villanueva de la Cañada', x: 20, y: 132 },
+    { chip: 'V. Cañada',  name: 'Villanueva de la Cañada', x: 20, y: 132 },
     { chip: 'Brunete',    name: 'Brunete',                 x: 21, y: 186 }
   ];
   var STOPS = [
@@ -1253,6 +1262,8 @@ window.pouletPhoneError = function(country){
 
   function update(){
     var st = state.stop, pax = state.pax;
+    document.getElementById('rtPaxN').textContent = pax;
+    document.querySelectorAll('#rtPax button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v <= pax); });
     var key = state.town.name + st.chip + state.dir;
     drawRoute(key !== lastKey && lastKey !== ''); lastKey = key;
     var dv = document.getElementById('rtDate').value, tv = document.getElementById('rtTime').value;
