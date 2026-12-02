@@ -124,7 +124,7 @@
   .rt-go:active{transform:scale(.98);}
 
   /* ---- Format visible dans les champs date/heure vides (iOS les laisse blancs) ---- */
-  .dt-wrap{position:relative;display:block;flex:1;min-width:0;max-width:100%;}
+  .dt-wrap{position:relative;display:block;flex:1;min-width:0;max-width:100%;overflow:hidden;border-radius:14px;}
   /* iOS : sans appearance:none, date/heure gardent une largeur minimale et débordent */
   .dt-wrap input{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left;}
   .dt-wrap input::-webkit-date-and-time-value{text-align:left;margin:0;min-width:0;}
