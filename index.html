@@ -88,27 +88,26 @@
     border:2px solid rgba(245,197,24,.75);border-radius:20px;padding:20px 16px 18px;
     box-shadow:0 8px 20px rgba(0,0,0,.35);}
   .route > *:not(.rt-sky){position:relative;z-index:1;}
-  .rt-sky{position:absolute;left:0;right:0;top:34px;width:100%;height:150px;z-index:0;pointer-events:none;}
+  .rt-sky{position:absolute;left:42%;right:0;top:70px;width:58%;height:150px;z-index:0;pointer-events:none;}
   .route h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:21px;margin:0 0 2px;text-align:center;}
   .route h2 span{color:var(--gold);}
   .route .lead{font-size:13.5px;color:#d6dcea;text-align:center;margin:0 0 14px;}
-  .rt-road{position:relative;height:118px;margin:0 -4px 10px;}
-  .rt-road svg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:44px;}
-  .rt-stop{position:absolute;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
-    background:none;border:none;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;}
-  .rt-stop .chip{white-space:nowrap;background:var(--cream);color:var(--navy);font-weight:800;font-size:12.5px;
-    padding:6px 9px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .2s, background .2s, color .2s;}
-  .rt-stop .dot{width:18px;height:18px;border-radius:50%;background:var(--red);border:4px solid #fff;transition:transform .2s;}
-  .rt-stop[aria-pressed=true] .chip{background:var(--gold);transform:translateY(-4px) scale(1.06);}
-  .rt-stop[aria-pressed=true] .dot{transform:scale(1.25);box-shadow:0 0 0 6px rgba(245,197,24,.35);}
-  .rt-stop:focus-visible .chip{outline:3px solid var(--gold);outline-offset:2px;}
-  .rt-car{position:absolute;bottom:13px;left:calc(13% - 24px);font-size:26px;transform:translateX(-50%) scaleX(-1);
-    transition:left .7s cubic-bezier(.5,0,.3,1);pointer-events:none;}
-  @media (prefers-reduced-motion:reduce){.rt-car{transition:none;}}
-  .rt-row{display:flex;gap:8px;margin-bottom:10px;}
-  .rt-towns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
-  .rt-towns button{font-size:13px;padding:4px 6px;line-height:1.15;}
-  @media (max-width:460px){ .rt-towns{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  /* Mapa: pueblos al oeste (izquierda), Madrid al este (derecha) */
+  .rt-map{position:relative;height:236px;margin:0 -8px 12px;}
+  .rt-map svg.rt-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+  .rt-flow{animation:rtflow .9s linear infinite;}
+  @keyframes rtflow{to{stroke-dashoffset:-23;}}
+  .rt-zone{position:absolute;bottom:-4px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:rgba(244,240,230,.55);}
+  .rt-stop{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:0;cursor:pointer;font-family:inherit;
+    -webkit-tap-highlight-color:transparent;z-index:2;}
+  .rt-stop .chip{display:flex;align-items:center;gap:6px;white-space:nowrap;background:var(--cream);color:var(--navy);font-weight:800;font-size:12.5px;
+    padding:6px 10px 6px 7px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .2s, background .2s;}
+  .rt-stop .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .rt-stop.town .dot{background:#1fa855;}
+  .rt-stop[aria-pressed=true] .chip{background:var(--gold);transform:scale(1.08);}
+  .rt-stop[aria-pressed=true] .dot{box-shadow:0 0 0 5px rgba(255,255,255,.35);}
+  .rt-stop:focus-visible .chip{outline:3px solid #fff;outline-offset:2px;}
+  .rt-car{position:absolute;left:0;top:0;font-size:24px;line-height:1;pointer-events:none;z-index:3;will-change:transform;}
   .rt-row button{flex:1;min-height:46px;font-family:inherit;font-weight:800;font-size:14px;border:2px solid rgba(244,240,230,.4);
     border-radius:14px;background:rgba(0,0,0,.12);color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent;}
   .rt-row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);}
@@ -493,24 +492,16 @@
   <section class="route" id="route" aria-labelledby="rtTitle">
     <svg class="rt-sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#ffffff" opacity=".13"><rect x="0" y="119" width="24" height="31"/><rect x="27" y="124" width="15" height="26"/><rect x="46" y="105" width="17" height="45"/><rect x="67" y="96" width="15" height="54"/><rect x="83" y="123" width="15" height="27"/><rect x="101" y="124" width="27" height="26"/><rect x="129" y="101" width="16" height="49"/><rect x="145" y="114" width="17" height="36"/><rect x="166" y="103" width="15" height="47"/><rect x="181" y="126" width="21" height="24"/><rect x="206" y="110" width="18" height="40"/><rect x="227" y="121" width="18" height="29"/><rect x="249" y="117" width="23" height="33"/><rect x="272" y="105" width="20" height="45"/><rect x="292" y="125" width="16" height="25"/><rect x="312" y="97" width="20" height="53"/><rect x="336" y="108" width="27" height="42"/><rect x="366" y="105" width="28" height="45"/><rect x="396" y="117" width="21" height="33"/><rect x="70" y="92" width="34" height="58"/><path d="M68 92 Q87 64 106 92Z"/><rect x="85" y="58" width="4" height="10"/><rect x="128" y="62" width="20" height="88"/><rect x="152" y="80" width="22" height="70"/><rect x="292" y="22" width="13" height="128"/><rect x="311" y="30" width="13" height="120"/><path d="M330 150V38l6-6 6 6v112Z"/><rect x="349" y="28" width="13" height="122"/></g><g fill="#F5C518" opacity=".55"><rect x="64" y="143" width="2.5" height="3"/><rect x="232" y="137" width="2.5" height="3"/><rect x="382" y="113" width="2.5" height="3"/><rect x="346" y="106" width="2.5" height="3"/><rect x="58" y="85" width="2.5" height="3"/><rect x="394" y="123" width="2.5" height="3"/><rect x="130" y="113" width="2.5" height="3"/><rect x="118" y="132" width="2.5" height="3"/><rect x="322" y="75" width="2.5" height="3"/><rect x="58" y="141" width="2.5" height="3"/><rect x="244" y="113" width="2.5" height="3"/><rect x="268" y="146" width="2.5" height="3"/><rect x="382" y="144" width="2.5" height="3"/><rect x="352" y="78" width="2.5" height="3"/><rect x="70" y="104" width="2.5" height="3"/><rect x="364" y="78" width="2.5" height="3"/><rect x="46" y="109" width="2.5" height="3"/><rect x="346" y="106" width="2.5" height="3"/><rect x="298" y="114" width="2.5" height="3"/><rect x="16" y="129" width="2.5" height="3"/><rect x="274" y="91" width="2.5" height="3"/><rect x="88" y="133" width="2.5" height="3"/><rect x="46" y="97" width="2.5" height="3"/><rect x="220" y="86" width="2.5" height="3"/><rect x="190" y="120" width="2.5" height="3"/><rect x="304" y="133" width="2.5" height="3"/><rect x="64" y="91" width="2.5" height="3"/><rect x="346" y="121" width="2.5" height="3"/><rect x="214" y="87" width="2.5" height="3"/><rect x="334" y="140" width="2.5" height="3"/><rect x="214" y="123" width="2.5" height="3"/><rect x="274" y="118" width="2.5" height="3"/><rect x="178" y="89" width="2.5" height="3"/><rect x="64" y="92" width="2.5" height="3"/><rect x="118" y="99" width="2.5" height="3"/><rect x="178" y="71" width="2.5" height="3"/><rect x="376" y="145" width="2.5" height="3"/><rect x="142" y="103" width="2.5" height="3"/><rect x="220" y="70" width="2.5" height="3"/><rect x="112" y="123" width="2.5" height="3"/><rect x="286" y="142" width="2.5" height="3"/><rect x="244" y="86" width="2.5" height="3"/><rect x="394" y="76" width="2.5" height="3"/><rect x="352" y="141" width="2.5" height="3"/><rect x="304" y="120" width="2.5" height="3"/><rect x="310" y="120" width="2.5" height="3"/><rect x="296" y="89" width="2.5" height="3"/><rect x="301" y="35" width="2.5" height="3"/><rect x="298" y="36" width="2.5" height="3"/><rect x="298" y="84" width="2.5" height="3"/><rect x="297" y="42" width="2.5" height="3"/><rect x="300" y="104" width="2.5" height="3"/><rect x="314" y="49" width="2.5" height="3"/><rect x="314" y="108" width="2.5" height="3"/><rect x="316" y="104" width="2.5" height="3"/><rect x="315" y="82" width="2.5" height="3"/><rect x="314" y="45" width="2.5" height="3"/><rect x="317" y="114" width="2.5" height="3"/><rect x="358" y="53" width="2.5" height="3"/><rect x="356" y="78" width="2.5" height="3"/><rect x="357" y="94" width="2.5" height="3"/><rect x="353" y="48" width="2.5" height="3"/><rect x="359" y="93" width="2.5" height="3"/><rect x="359" y="95" width="2.5" height="3"/><rect x="135" y="78" width="2.5" height="3"/><rect x="133" y="81" width="2.5" height="3"/><rect x="136" y="101" width="2.5" height="3"/><rect x="138" y="88" width="2.5" height="3"/><rect x="131" y="94" width="2.5" height="3"/><rect x="136" y="86" width="2.5" height="3"/></g></svg>
     <h2 id="rtTitle">🛣️ La route <span>Poulet</span></h2>
-    <p class="lead">Choisis ta destination, on te dit le prix tout de suite.</p>
-    <div class="rt-road" id="rtRoad">
-      <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#06122b" stroke-width="22" stroke-linecap="round"/>
-        <path d="M-5 26 C 90 6, 190 42, 280 22 S 380 14, 405 24" fill="none" stroke="#F5C518" stroke-width="3" stroke-dasharray="14 9"/>
-      </svg>
+    <p class="lead">Touche ton village et ta destination : on te dit le prix tout de suite.</p>
+    <div class="rt-map" id="rtMap">
+      <svg class="rt-lines" aria-hidden="true"><path id="rtRoadBg" fill="none" stroke="#06122b" stroke-width="14" stroke-linecap="round"/><path id="rtRoadLine" class="rt-flow" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-dasharray="14 9" stroke-linecap="round"/></svg>
+      <span class="rt-zone" style="left:6px">🏠 Ton village</span>
+      <span class="rt-zone" style="right:6px">Madrid 🏙️</span>
       <span class="rt-car" id="rtCar" aria-hidden="true">🚗</span>
     </div>
     <div class="rt-row" id="rtDir" role="group" aria-label="Sens du trajet">
       <button type="button" data-v="aller" aria-pressed="true">🏠 → Je pars</button>
       <button type="button" data-v="retour" aria-pressed="false">→ 🏠 Je rentre</button>
-    </div>
-    <span class="rt-label" id="rtTownLabel">Tu pars d’où ?</span>
-    <div class="rt-row rt-towns" id="rtTown" role="group" aria-label="Ton village">
-      <button type="button" data-v="Villanueva de la Cañada" aria-pressed="true">V. de la Cañada</button>
-      <button type="button" data-v="Brunete" aria-pressed="false">Brunete</button>
-      <button type="button" data-v="Quijorna" aria-pressed="false">Quijorna</button>
-      <button type="button" data-v="Villanueva del Pardillo" aria-pressed="false">V. del Pardillo</button>
     </div>
     <span class="rt-label">Combien de Poulets ?</span>
     <div class="rt-row" id="rtPax" role="group" aria-label="Nombre de personnes">
@@ -1152,31 +1143,78 @@ window.pouletPhoneError = function(country){
 // ---- La route Poulet : calculateur de prix ----
 // Mêmes tarifs que le bot (app/core/precios.py et tarifas.py) : les changer aux deux endroits.
 (function(){
-  var road = document.getElementById('rtRoad');
-  if (!road) return;
+  var map = document.getElementById('rtMap');
+  if (!map) return;
   var WA = 'https://wa.me/34643637870';
-  var STOPS = [
-    { id: 'barajas',   chip: '✈️ Barajas',   tipo: 'aeropuerto', x: 13, up: false, dest: "l'aéroport de Barajas" },
-    { id: 'atocha',    chip: '🚆 Atocha',    tipo: 'tren',       x: 38, up: true,  dest: "la gare d'Atocha" },
-    { id: 'chamartin', chip: '🚆 Chamartín', tipo: 'tren',       x: 63, up: false, dest: 'la gare de Chamartín' },
-    { id: 'madrid',    chip: '🏙️ Madrid',    tipo: 'madrid',     x: 87, up: true,  dest: 'Madrid' }
+  // x en % del ancho, y en px; disposición esquemática (oeste a la izquierda)
+  var TOWNS = [
+    { chip: 'Pardillo',   name: 'Villanueva del Pardillo', x: 20, y: 24 },
+    { chip: 'Quijorna',   name: 'Quijorna',                x: 21, y: 78 },
+    { chip: 'Villanueva', name: 'Villanueva de la Cañada', x: 20, y: 132 },
+    { chip: 'Brunete',    name: 'Brunete',                 x: 21, y: 186 }
   ];
-  var state = { stop: STOPS[0], dir: 'aller', pax: 1, town: 'Villanueva de la Cañada' };
+  var STOPS = [
+    { chip: '🚆 Chamartín', tipo: 'tren',       x: 79, y: 24,  dest: 'la gare de Chamartín' },
+    { chip: '✈️ Barajas',   tipo: 'aeropuerto', x: 80, y: 78,  dest: "l'aéroport de Barajas" },
+    { chip: '🏙️ Madrid',    tipo: 'madrid',     x: 79, y: 132, dest: 'Madrid' },
+    { chip: '🚆 Atocha',    tipo: 'tren',       x: 80, y: 186, dest: "la gare d'Atocha" }
+  ];
+  var state = { town: TOWNS[2], stop: STOPS[1], dir: 'aller', pax: 1 };
   var car = document.getElementById('rtCar');
+  var bg = document.getElementById('rtRoadBg'), line = document.getElementById('rtRoadLine');
+  var svg = map.querySelector('svg.rt-lines');
 
-  STOPS.forEach(function(st){
+  function addStop(st, list, cls, label){
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'rt-stop'; b.style.left = st.x + '%';
-    b.setAttribute('aria-pressed', st === state.stop ? 'true' : 'false');
-    b.setAttribute('aria-label', 'Destination : ' + st.chip.replace(/^\S+\s/, ''));
-    b.innerHTML = '<span class="chip"' + (st.up ? ' style="margin-bottom:30px"' : '') + '>' + st.chip + '</span><span class="dot"></span>';
+    b.type = 'button'; b.className = 'rt-stop ' + cls;
+    b.style.left = st.x + '%'; b.style.top = st.y + 'px';
+    b.setAttribute('aria-label', label + st.chip.replace(/^\S+\s/, ''));
+    b.innerHTML = '<span class="chip"><span class="dot"></span>' + st.chip + '</span>';
     b.addEventListener('click', function(){
-      state.stop = st;
-      road.querySelectorAll('.rt-stop').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      if (cls === 'town') state.town = st; else state.stop = st;
+      list.forEach(function(o){ o.el.setAttribute('aria-pressed', o === st ? 'true' : 'false'); });
       update();
     });
-    road.appendChild(b);
-  });
+    st.el = b; map.appendChild(b);
+    b.setAttribute('aria-pressed', (st === state.town || st === state.stop) ? 'true' : 'false');
+  }
+  TOWNS.forEach(function(t){ addStop(t, TOWNS, 'town', 'Ton village : '); });
+  STOPS.forEach(function(t){ addStop(t, STOPS, 'dest', 'Destination : '); });
+
+  // borde interior de la etiqueta: derecho para los pueblos, izquierdo para los destinos
+  function anchor(el, side){
+    var m = map.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: (side === 'r' ? r.right - 4 : r.left + 4) - m.left, y: r.top + r.height / 2 - m.top };
+  }
+  var anim = null, fin = null, lastKey = '';
+  function placeCar(pt, ahead){
+    var flip = ahead && ahead.x > pt.x ? ' scaleX(-1)' : '';
+    car.style.transform = 'translate(' + (pt.x - 12) + 'px,' + (pt.y - 28) + 'px)' + flip;
+  }
+  function drawRoute(animate){
+    var m = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + m.width + ' ' + m.height);
+    var a = anchor(state.town.el, 'r'), b = anchor(state.stop.el, 'l');
+    if (state.dir === 'retour'){ var tmp = a; a = b; b = tmp; }
+    var dx = (b.x - a.x) * 0.5;
+    var d = 'M' + a.x + ' ' + a.y + ' C' + (a.x + dx) + ' ' + a.y + ' ' + (b.x - dx) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+    bg.setAttribute('d', d); line.setAttribute('d', d);
+    var len = line.getTotalLength();
+    if (anim) cancelAnimationFrame(anim);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animate || reduce){ placeCar(line.getPointAtLength(len), { x: b.x + (b.x - a.x) }); return; }
+    var t0 = null, DUR = 1100;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / DUR), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var l = len * e;
+      placeCar(line.getPointAtLength(l), line.getPointAtLength(Math.min(len, l + 2)));
+      if (k < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+    clearTimeout(fin); fin = setTimeout(function(){ cancelAnimationFrame(anim); placeCar(line.getPointAtLength(len), { x: b.x + (b.x - a.x) }); }, DUR + 150);
+  }
+  var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ drawRoute(false); }, 120); });
 
   function group(id, key, cast){
     var g = document.getElementById(id);
@@ -1189,7 +1227,6 @@ window.pouletPhoneError = function(country){
   }
   group('rtDir', 'dir');
   group('rtPax', 'pax', Number);
-  group('rtTown', 'town');
   document.getElementById('rtDate').addEventListener('input', update);
   document.getElementById('rtTime').addEventListener('input', update);
 
@@ -1216,7 +1253,8 @@ window.pouletPhoneError = function(country){
 
   function update(){
     var st = state.stop, pax = state.pax;
-    car.style.left = 'calc(' + st.x + '% - 24px)';
+    var key = state.town.name + st.chip + state.dir;
+    drawRoute(key !== lastKey && lastKey !== ''); lastKey = key;
     var dv = document.getElementById('rtDate').value, tv = document.getElementById('rtTime').value;
     var d = null, t = null;
     if (dv){ var p = dv.split('-'); d = new Date(+p[0], +p[1] - 1, +p[2]); }
@@ -1232,15 +1270,14 @@ window.pouletPhoneError = function(country){
       : 'La nuit (22h59-6h) : +2 €. Seul en heure de pointe (lun-ven 8h-11h) : 35 €.');
     document.getElementById('rtWhenLabel').firstChild.textContent = state.dir === 'aller'
       ? 'Quand passe-t-on te chercher ? ' : 'Quand vient-on te chercher à l’arrivée ? ';
-    document.getElementById('rtTownLabel').textContent = state.dir === 'aller' ? 'Tu pars d’où ?' : 'Tu rentres où ?';
 
     var quand = '';
     if (d) quand += ' le ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
     if (tv){ var h = +tv.split(':')[0], m = tv.split(':')[1]; quand += ' à ' + h + 'h' + (m === '00' ? '' : m); }
     var qui = pax === 1 ? 'pour 1 personne' : 'pour ' + pax + ' personnes';
     var msg = state.dir === 'aller'
-      ? 'Bonjour ! Je voudrais un trajet de ' + state.town + ' à ' + st.dest + quand + ', ' + qui + '.'
-      : 'Bonjour ! Je voudrais qu’on vienne me chercher à ' + st.dest + quand + ' pour rentrer à ' + state.town + ', ' + qui + '.';
+      ? 'Bonjour ! Je voudrais un trajet de ' + state.town.name + ' à ' + st.dest + quand + ', ' + qui + '.'
+      : 'Bonjour ! Je voudrais qu’on vienne me chercher à ' + st.dest + quand + ' pour rentrer à ' + state.town.name + ', ' + qui + '.';
     document.getElementById('rtGo').href = WA + '?text=' + encodeURIComponent(msg);
   }
   update();
