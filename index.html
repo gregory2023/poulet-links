@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Poulet</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="description" content="Poulet — communauté étudiante de covoiturage à Villanueva de la Cañada. Réserve sur WhatsApp. Joyeuses fêtes !">
+<meta name="description" content="Poulet, communauté étudiante de covoiturage à Villanueva de la Cañada. Réserve sur WhatsApp. Joyeuses fêtes !">
 <meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -765,7 +765,7 @@
 </div>
 
 <footer>
-  🐓 Poulet — Villanueva de la Cañada<br>
+  🐓 Poulet · Villanueva de la Cañada<br>
   Joyeuses fêtes de la part de toute l'équipe !<br>
   <a href="legal.html#mentions">Mentions légales</a> · <a href="legal.html#confidentialite">Confidentialité</a> · <a href="legal.html#cookies">Cookies</a>
 </footer>
@@ -1335,7 +1335,7 @@ window.pouletPhoneError = function(country){
       ? 'Après minuit : +5 €.'
       : 'La nuit (22h59-6h) : +2 €. Seul en heure de pointe (lun-ven 8h-11h) : 35 €.');
     document.getElementById('rtWhenLabel').firstChild.textContent = state.dir === 'aller'
-      ? 'Quand passe-t-on te chercher ? ' : 'Quand vient-on te chercher à l’arrivée ? ';
+      ? 'Quand passe-t-on te chercher ? ' : 'Quand vient-on te chercher à l\'arrivée ? ';
 
     var quand = '';
     if (d) quand += ' le ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
@@ -1444,8 +1444,8 @@ window.pouletPhoneError = function(country){
 (function(){
   var el = document.getElementById('buddyMsg');
   if (!el || !window.matchMedia('(min-width:960px)').matches) return;
-  var msgs = ["Cot cot ! On t'emmène où ?", "✈️ Barajas dès 34 €", "🤝 À deux : 21 € chacun",
-              "🎄 Tu rentres pour Noël ?", "🕑 Réservé en 2 minutes", "🚗 On passe te chercher !"];
+  var msgs = ["Cot cot ! On t'emmène où ?", "Barajas dès 34 €", "À deux, c'est 21 € chacun",
+              "Tu rentres pour Noël ?", "Réservé en 2 minutes", "On passe te chercher ?"];
   var i = 0;
   setInterval(function(){
     el.classList.add('out');
